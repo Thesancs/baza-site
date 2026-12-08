@@ -38,7 +38,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
 .mono{font:500 12px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase}
 .display{font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:.9;letter-spacing:-.005em;margin:0;text-wrap:balance}
-.h2{font-size:clamp(44px,6.4vw,104px)}
+.h2{font-size:clamp(36px,4.8vw,78px)}
 .lead{font-size:clamp(17px,1.4vw,20px);line-height:1.55;max-width:58ch}
 .logo{display:block;background:currentColor;-webkit-mask:url(assets/img/logo-baza.svg) center/contain no-repeat;mask:url(assets/img/logo-baza.svg) center/contain no-repeat;aspect-ratio:1800/510}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border:1px solid currentColor;font:600 15px/1 var(--body);text-decoration:none;transition:background .25s,color .25s}
@@ -348,6 +348,7 @@ fieldset{border:0;margin:0;padding:0}
 .ftr{background:var(--carbon);color:var(--cotton);padding:clamp(48px,6vw,88px) 0 28px;border-top:1px solid var(--line-d)}
 .ftr .logo{width:100%;max-width:1100px}
 .ftr-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:clamp(40px,5vw,72px);font-size:14px;color:rgba(243,241,235,.75)}
+.ftr .wrap>.ftr-cols:first-child{margin-top:0}
 .ftr-cols .ftr-h{margin:0 0 12px;color:var(--stone)}
 .ftr-cols p{margin:0 0 6px}
 .ftr-cols a{text-decoration:none;overflow-wrap:anywhere}.ftr-cols a:hover{text-decoration:underline}
@@ -466,7 +467,7 @@ body.lock{overflow:hidden}
 <section class="contact" style="padding:clamp(64px,8vw,120px) 0">
   <div class="wrap">
     <span class="mono" style="color:var(--stone)">Pedir orçamento</span>
-    <h2 class="display" style="margin-top:18px;font-size:clamp(48px,6.6vw,110px)">O próximo pode ter o seu nome.</h2>
+    <h2 class="display" style="margin-top:18px;font-size:clamp(38px,5vw,84px)">O próximo pode ter o seu nome.</h2>
     <p class="lead" style="color:rgba(243,241,235,.8);margin:24px 0 36px">Conte o que você precisa em dois minutos. O comercial da BAZA continua a conversa com você.</p>
     <a class="cta light big" href="index.html#contato" data-loc="portfolio-final"><span>Pedir meu orçamento</span><i aria-hidden="true"></i></a>
   </div>
@@ -474,7 +475,11 @@ body.lock{overflow:hidden}
 </main>
 <footer class="ftr">
   <div class="wrap">
-    <span class="logo" aria-label="BAZA" role="img"></span>
+    <div class="ftr-cols">
+      <div><p class="mono ftr-h">Estúdio</p><p>BAZA Brands</p><p>R. Major Solon, 996</p><p>Cambuí, Campinas, SP</p></div>
+      <div><p class="mono ftr-h">Contato</p><p><a href="mailto:comercial@bazabrands.com">comercial@bazabrands.com</a></p></div>
+            <div><p class="mono ftr-h">Navegar</p><p><a href="index.html#projetos">Projetos</a></p><p><a href="portfolio.html">Portfólio</a></p><p><a href="index.html#manifesto">Sobre</a></p><p><a href="index.html#contato">Pedir orçamento</a></p></div>
+    </div>
     <div class="ftr-bottom mono"><span>© <span id="yr">2026</span> BAZA Brands · CNPJ 66.357.010/0001-97</span><span>Creating fashion uniforms</span></div>
   </div>
 </footer>

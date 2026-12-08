@@ -42,7 +42,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
 .mono{font:500 12px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase}
 .display{font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:.9;letter-spacing:-.005em;margin:0;text-wrap:balance}
-.h2{font-size:clamp(44px,6.4vw,104px)}
+.h2{font-size:clamp(36px,4.8vw,78px)}
 .lead{font-size:clamp(17px,1.4vw,20px);line-height:1.55;max-width:58ch}
 .logo{display:block;background:currentColor;-webkit-mask:url(assets/img/logo-baza.svg) center/contain no-repeat;mask:url(assets/img/logo-baza.svg) center/contain no-repeat;aspect-ratio:1800/510}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border:1px solid currentColor;font:600 15px/1 var(--body);text-decoration:none;transition:background .25s,color .25s}
@@ -116,8 +116,10 @@ section{padding:clamp(72px,9vw,140px) 0}
 .jolt.in{opacity:1;transform:none}
 
 /* tipografia gigante ligada à rolagem */
-.bigtype{background:var(--carbon);color:var(--cotton);overflow:hidden;padding:clamp(18px,3vw,40px) 0;border-top:1px solid var(--line-d);border-bottom:1px solid var(--line-d)}
-.bt-row{display:flex;white-space:nowrap;font:800 clamp(72px,15vw,260px)/.86 var(--display);text-transform:uppercase;letter-spacing:-.01em;will-change:transform}
+.bigtype{background:var(--carbon);color:var(--cotton);overflow:hidden;padding:clamp(12px,1.4vw,18px) 0;border-top:1px solid var(--line-d);border-bottom:1px solid var(--line-d)}
+.bt-row{display:flex;width:max-content;white-space:nowrap;font:800 clamp(22px,2.6vw,38px)/1 var(--display);text-transform:uppercase;letter-spacing:.01em;will-change:transform;animation:btmove 38s linear infinite}
+@keyframes btmove{to{transform:translate3d(-50%,0,0)}}
+@media (prefers-reduced-motion:reduce){.bt-row{animation:none}}
 .bt-row span{flex:none;padding-right:.35em}
 .bt-row.outline{color:transparent;-webkit-text-stroke:2px var(--cotton)}
 /* cursor-etiqueta nos projetos */
@@ -238,7 +240,7 @@ section{padding:clamp(72px,9vw,140px) 0}
 
 /* manifesto */
 .manifesto{background:var(--white)}
-.manifesto .display{font-size:clamp(52px,8.6vw,150px);max-width:14ch}
+.manifesto .display{font-size:clamp(38px,5.4vw,92px);max-width:22ch}
 .manifesto-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,96px);margin-top:clamp(40px,5vw,80px);align-items:end}
 .ph{position:relative;display:block;height:0;padding-top:var(--r,133.333%);overflow:hidden;background:#ddd9cf}.ph>img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
 .manifesto-grid .ph,.dev-media .ph{--r:125%}
@@ -265,7 +267,7 @@ section{padding:clamp(72px,9vw,140px) 0}
 .study a{color:#6d6a63;text-decoration:none;border-bottom:1px solid var(--line)}
 .study a:hover{color:var(--carbon)}
 .research-close{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,72px);align-items:end;margin-top:clamp(56px,7vw,110px);padding-top:clamp(28px,3vw,44px);border-top:1px solid var(--line)}
-.research-close .display{font-size:clamp(40px,5vw,84px)}
+.research-close .display{font-size:clamp(34px,4.2vw,68px)}
 @media(max-width:960px){.stats,.studies{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(3){padding-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}.research-close{grid-template-columns:1fr}}
 @media(max-width:520px){.stats,.studies{grid-template-columns:1fr}.stat,.stat+.stat{border-right:0;padding:24px 0;border-top:1px solid var(--line)}.stat:first-child{border-top:0}}
 
@@ -275,11 +277,11 @@ section{padding:clamp(72px,9vw,140px) 0}
 .dev-media{position:sticky;top:96px;align-self:start}
 .dev-media .mono{margin-top:12px;color:var(--stone)}
 .dev-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-d)}
-.dev-list li{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--line-d);align-items:baseline}
+.dev-list li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--line-d);align-items:baseline}
 .dev-list .n{color:var(--stone)}
 .dev-list strong{font:700 clamp(22px,2vw,30px)/1.05 var(--display);text-transform:uppercase}
 .dev-list span:last-child{color:rgba(243,241,235,.7);font-size:15px}
-@media(max-width:860px){.dev-grid{grid-template-columns:1fr}.dev-media{position:static}.dev-list li{grid-template-columns:36px minmax(0,1fr)}.dev-list span:last-child{grid-column:2}}
+@media(max-width:860px){.dev-grid{grid-template-columns:1fr}.dev-media{position:static}.dev-list li{grid-template-columns:36px minmax(0,1fr)}}
 
 /* process */
 .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--carbon)}
@@ -304,7 +306,7 @@ details p{margin:0 0 24px;max-width:62ch;color:#3c3a35}
 /* contact */
 .contact{background:var(--carbon);color:var(--cotton)}
 .contact-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,96px)}
-.contact .display{font-size:clamp(48px,6.6vw,110px)}
+.contact .display{font-size:clamp(38px,5vw,84px)}
 
 form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 20px;align-content:start}
 .f{display:grid;gap:8px}
@@ -463,8 +465,8 @@ body.lock{overflow:hidden}
 
 <!-- FAIXA TIPOGRÁFICA -->
 <div class="bigtype" aria-hidden="true">
-  <div class="bt-row" data-dir="-1"><span>Creating fashion uniforms <i class="ic ic-star" aria-hidden="true"></i></span><span>Creating fashion uniforms <i class="ic ic-star" aria-hidden="true"></i></span><span>Creating fashion uniforms <i class="ic ic-star" aria-hidden="true"></i></span></div>
-  <div class="bt-row outline" data-dir="1"><span>Design <i class="ic ic-star" aria-hidden="true"></i> Produção <i class="ic ic-star" aria-hidden="true"></i> Identidade <i class="ic ic-star" aria-hidden="true"></i></span><span>Design <i class="ic ic-star" aria-hidden="true"></i> Produção <i class="ic ic-star" aria-hidden="true"></i> Identidade <i class="ic ic-star" aria-hidden="true"></i></span></div>
+  <div class="bt-row"><span>Creating fashion uniforms <i class="ic ic-star" aria-hidden="true"></i> Design <i class="ic ic-star" aria-hidden="true"></i> Produção <i class="ic ic-star" aria-hidden="true"></i> Identidade <i class="ic ic-star" aria-hidden="true"></i></span><span>Creating fashion uniforms <i class="ic ic-star" aria-hidden="true"></i> Design <i class="ic ic-star" aria-hidden="true"></i> Produção <i class="ic ic-star" aria-hidden="true"></i> Identidade <i class="ic ic-star" aria-hidden="true"></i></span><span>Creating fashion uniforms <i class="ic ic-star" aria-hidden="true"></i> Design <i class="ic ic-star" aria-hidden="true"></i> Produção <i class="ic ic-star" aria-hidden="true"></i> Identidade <i class="ic ic-star" aria-hidden="true"></i></span><span>Creating fashion uniforms <i class="ic ic-star" aria-hidden="true"></i> Design <i class="ic ic-star" aria-hidden="true"></i> Produção <i class="ic ic-star" aria-hidden="true"></i> Identidade <i class="ic ic-star" aria-hidden="true"></i></span></div>
+</div>
 </div>
 
 <!-- 04 MANIFESTO -->
@@ -573,7 +575,6 @@ body.lock{overflow:hidden}
 <footer class="ftr">
   <div class="wrap">
     <div class="cta-band" style="background:var(--cotton);color:var(--carbon);margin:0 0 clamp(48px,6vw,88px)"><p>Vamos vestir a sua marca?</p><a class="cta big" href="#contato" data-loc="footer"><span>Pedir orçamento</span><i aria-hidden="true"></i></a></div>
-    <span class="logo" aria-label="BAZA" role="img"></span>
     <div class="ftr-cols">
       <div><p class="mono ftr-h">Estúdio</p><p>BAZA Brands</p><p>R. Major Solon, 996</p><p>Cambuí, Campinas, SP</p></div>
       <div><p class="mono ftr-h">Contato</p><p><a href="mailto:comercial@bazabrands.com">comercial@bazabrands.com</a></p></div>
@@ -680,14 +681,13 @@ const CLIENTS = [
   {name:'Wüste Clothing', logo:''}, {name:'Diogo Lima Barbearia', logo:'diogo-lima-barbearia.webp'}
 ];
 const DEV = [
-  ['Modelagem personalizada','City Tortas e Escola Vivien Fortes'],
-  ['Desenvolvimento funcional','Bolsos operacionais da City Tortas e do Alma'],
-  ['Estampas autorais','Arte desenhada à mão para o Abigail Coffee'],
-  ['Tingimento exclusivo','Camiseta marrom do Abigail Coffee'],
-  ['Coleções temáticas','Coleções para a Copa: Bowa Bar e Coisa Boa'],
-  ['Acessórios','Bonés do Alma Grey Bowl, Coisa Boa e Bowa'],
-  ['Pesquisa de materiais','Algodão, Oxford, poliamida, sarja, denim e dry fit'],
-  ['Laboratório criativo próprio','Outlawz Vision, marca do grupo BAZA']
+  'Modelagem personalizada',
+  'Bolsos e detalhes para a rotina',
+  'Estampas autorais',
+  'Tingimento exclusivo',
+  'Coleções temáticas',
+  'Acessórios',
+  'Pesquisa de materiais'
 ];
 const STEPS = [
   ['Conversa','Você conta sobre a casa, o público e a rotina da equipe. A gente escuta e faz perguntas.'],
@@ -720,7 +720,7 @@ const card = (p,i) => `<button class="work rv" type="button" data-id="${p.id}" a
 $('#works').innerHTML = PROJECTS.slice(0,FEATURED).map(card).join('');
 const mq = CLIENTS.map(c=>c.logo?`<span class="has-logo"><img class="client-logo" src="assets/logos/${c.logo}" width="${LD[c.logo][0]}" height="${LD[c.logo][1]}" alt="${c.name}" loading="lazy" decoding="async"></span>`:`<span>${c.name}</span>`).join('');
 $('#marquee').innerHTML = mq + mq.replace(/<span>/g,'<span aria-hidden="true">');
-$('#devList').innerHTML = DEV.map((d,i)=>`<li class="rv"><span class="n mono">${String(i+1).padStart(2,'0')}</span><strong>${d[0]}</strong><span>${d[1]}</span></li>`).join('');
+$('#devList').innerHTML = DEV.map((d,i)=>`<li class="rv"><span class="n mono">${String(i+1).padStart(2,'0')}</span><strong>${d}</strong></li>`).join('');
 $('#steps').innerHTML = STEPS.map((s,i)=>`<div class="step rv"><span class="mono">Etapa ${String(i+1).padStart(2,'0')}</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
 $('#faqList').innerHTML = FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 
@@ -816,14 +816,12 @@ const scr = new IntersectionObserver((es,o) => es.forEach(e => { if (!e.isInters
   const id = setInterval(() => { f++; el.textContent = [...fin].map((c,k) => c === ' ' || k < f*1.6 ? c : GLY[Math.random()*GLY.length|0]).join(''); if (f*1.6 >= fin.length) { clearInterval(id); el.textContent = fin; } }, 28); }), {threshold:.6});
 document.querySelectorAll('.sec-head > .mono, section > .wrap > .mono, .hero-body > .mono').forEach(el => { if (!el.children.length) scr.observe(el); });
 // rolagem: progresso, faixa gigante, inclinação do marquee
-const prog = $('#progress'), rows = [...document.querySelectorAll('.bt-row')], band = document.querySelector('.bigtype'), mqEl = $('#marquee');
+const prog = $('#progress'), mqEl = $('#marquee');
 let lastY = scrollY, vel = 0, ticking = false;
 function onFrame(){ ticking = false; const y = scrollY, H = document.documentElement.scrollHeight - innerHeight;
   prog.style.transform = `scaleX(${H>0 ? y/H : 0})`;
   vel = vel*0.8 + (y-lastY)*0.2; lastY = y;
   if (!RM) {
-    const r = band.getBoundingClientRect();
-    if (r.bottom > 0 && r.top < innerHeight) { const p = (innerHeight - r.top)/(innerHeight + r.height); rows.forEach(row => { const d = +row.dataset.dir; row.style.transform = `translateX(${d>0 ? -30 + p*30 : -p*30}%)`; }); }
     document.getElementById('mqSkew').style.setProperty('--skew', Math.max(-12, Math.min(12, -vel*0.35)) + 'deg');
     const a = mqEl.getAnimations()[0]; if (a) a.playbackRate = 1 + Math.min(6, Math.abs(vel)*0.08);
   }
