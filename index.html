@@ -246,7 +246,7 @@ section{padding:clamp(72px,9vw,140px) 0}
 .manifesto .display{font-size:clamp(38px,5.4vw,92px);max-width:22ch}
 .manifesto-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,96px);margin-top:clamp(40px,5vw,80px);align-items:end}
 .ph{position:relative;display:block;height:0;padding-top:var(--r,133.333%);overflow:hidden;background:#ddd9cf}.ph>img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
-.manifesto-grid .ph,.dev-media .ph{--r:125%}
+.manifesto-grid .ph{--r:125%}
 .manifesto-text p{margin:0 0 18px;max-width:60ch;color:#3c3a35}
 .manifesto-text p:first-child{font-size:clamp(20px,1.8vw,26px);line-height:1.4;color:var(--carbon)}
 .tri{display:flex;gap:28px;flex-wrap:wrap;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
@@ -276,15 +276,6 @@ section{padding:clamp(72px,9vw,140px) 0}
 
 /* development (dark) */
 .dev{background:var(--carbon);color:var(--cotton)}
-.dev-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,96px)}
-.dev-media{position:sticky;top:96px;align-self:start}
-.dev-media .mono{margin-top:12px;color:var(--stone)}
-.dev-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-d)}
-.dev-list li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--line-d);align-items:baseline}
-.dev-list .n{color:var(--stone)}
-.dev-list strong{font:700 clamp(22px,2vw,30px)/1.05 var(--display);text-transform:uppercase}
-.dev-list span:last-child{color:rgba(243,241,235,.7);font-size:15px}
-@media(max-width:860px){.dev-grid{grid-template-columns:1fr}.dev-media{position:static}.dev-list li{grid-template-columns:36px minmax(0,1fr)}}
 
 /* process */
 .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--carbon)}
@@ -493,24 +484,6 @@ body.lock{overflow:hidden}
 
 
 
-<!-- 05 DESENVOLVIMENTO DE PRODUTO -->
-<section class="dev dark-sec" id="desenvolvimento">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 class="display h2 rv">Desenvolvimento<br>de produto.</h2>
-      <span class="mono" style="color:var(--stone)">O que entra em cada peça</span>
-    </div>
-    <div class="dev-grid">
-      <figure class="dev-media" style="margin:0">
-        <span class="ph"><img src="assets/img/p20_0.webp?v=2" srcset="assets/img/p20_0-sm.webp?v=2 560w, assets/img/p20_0-md.webp?v=2 800w, assets/img/p20_0.webp?v=2 1100w" sizes="(max-width:860px) 100vw, 40vw" alt="Costas da camiseta Abigail Coffee com arte desenhada à mão em silk" loading="lazy" decoding="async"></span>
-        <figcaption class="mono">Abigail Coffee: arte desenhada à mão, em silk, sobre tingimento exclusivo</figcaption>
-      </figure>
-      <div><ul class="dev-list" id="devList"></ul>
-        <div class="cta-row"><a class="cta light" href="#contato" data-loc="desenvolvimento"><span>Desenvolver minhas peças</span><i aria-hidden="true"></i></a><small>Bolso para o rádio, tecido que aguenta o turno, estampa que o cliente quer levar para casa.</small></div></div>
-    </div>
-  </div>
-</section>
-
 <!-- 06 PROCESSO -->
 <section id="processo">
   <div class="wrap">
@@ -684,15 +657,6 @@ const CLIENTS = [
   {name:'Bowa Bar', logo:'bowa-bar.webp'}, {name:'Escola Vivien Fortes', logo:'escola-vivien-fortes.webp'}, {name:'Baile Run', logo:'baile-run.webp'},
   {name:'Wüste Clothing', logo:''}, {name:'Diogo Lima Barbearia', logo:'diogo-lima-barbearia.webp'}
 ];
-const DEV = [
-  'Modelagem personalizada',
-  'Bolsos e detalhes para a rotina',
-  'Estampas autorais',
-  'Tingimento exclusivo',
-  'Coleções temáticas',
-  'Acessórios',
-  'Pesquisa de materiais'
-];
 const STEPS = [
   ['Conversa','Você conta sobre a casa, o público e a rotina da equipe. A gente escuta e faz perguntas.'],
   ['Design','Criamos o conceito e desenhamos as peças, com cores, tecidos e aplicações definidos.'],
@@ -724,7 +688,6 @@ const card = (p,i) => `<button class="work rv" type="button" data-id="${p.id}" a
 $('#works').innerHTML = PROJECTS.slice(0,FEATURED).map(card).join('');
 const mq = CLIENTS.map(c=>c.logo?`<span class="has-logo"><span class="cl"><img class="client-logo" src="assets/logos/${c.logo}" width="${LD[c.logo][0]}" height="${LD[c.logo][1]}" alt="" loading="lazy" decoding="async"><b class="cl-n mono">${c.name}</b></span></span>`:`<span>${c.name}</span>`).join('');
 $('#marquee').innerHTML = mq + mq.replace(/<span>/g,'<span aria-hidden="true">').replace(/<span class="has-logo">/g,'<span class="has-logo" aria-hidden="true">');
-$('#devList').innerHTML = DEV.map((d,i)=>`<li class="rv"><span class="n mono">${String(i+1).padStart(2,'0')}</span><strong>${d}</strong></li>`).join('');
 $('#steps').innerHTML = STEPS.map((s,i)=>`<div class="step rv"><span class="mono">Etapa ${String(i+1).padStart(2,'0')}</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
 $('#faqList').innerHTML = FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 
@@ -798,9 +761,9 @@ document.querySelectorAll('h2.display').forEach(h => { h.classList.remove('rv');
 const pre = new IntersectionObserver((es,o) => es.forEach(e => { if (e.isIntersecting) { splitH(e.target); o.unobserve(e.target); } }), {rootMargin:'0px 0px 60% 0px'});
 document.querySelectorAll('.slam').forEach(h => pre.observe(h));
 // fotos com corte seco
-document.querySelectorAll('.work-img, .seg, .manifesto-grid img, .dev-media img, .lab-grid img').forEach(el => { el.classList.remove('rv'); el.classList.add('cut'); });
+document.querySelectorAll('.work-img, .seg, .manifesto-grid img, .lab-grid img').forEach(el => { el.classList.remove('rv'); el.classList.add('cut'); });
 // entradas em degraus
-document.querySelectorAll('.stat, .step, .study, .dev-list li').forEach(el => {
+document.querySelectorAll('.stat, .step, .study').forEach(el => {
   el.classList.remove('rv'); el.classList.add('jolt');
   el.style.setProperty('--i', [...el.parentNode.children].indexOf(el));
 });
