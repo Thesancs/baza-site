@@ -215,6 +215,9 @@ section{padding:clamp(72px,9vw,140px) 0}
 .clients:hover .marquee{animation-play-state:paused}
 .marquee span{font:700 clamp(28px,3.4vw,52px)/1 var(--display);text-transform:uppercase;padding:0 .55em;white-space:nowrap}
 .marquee .has-logo{display:inline-flex;align-items:center}
+.marquee .cl{display:inline-flex;flex-direction:column;align-items:center;gap:14px}
+.marquee .cl::after{content:none;display:none}
+.cl-n{font-weight:500;font-size:12px;line-height:1.2;letter-spacing:.08em;color:var(--stone);white-space:nowrap}
 .client-logo{height:clamp(64px,6.4vw,96px);width:auto;max-width:280px;object-fit:contain;opacity:.92;transition:opacity .25s}
 .marquee .has-logo:hover .client-logo{opacity:1}
 .marquee{align-items:center}
@@ -675,6 +678,7 @@ const FEATURED = 6;
 /* Logos: coloque o arquivo em assets/logos/ e preencha "logo" (SVG ou PNG transparente). Sem logo, aparece o nome. */
 const LD = {"abigail-coffee.webp": [236, 192], "alma-campinas.webp": [204, 192], "alma-grey-bowl.webp": [171, 192], "baile-run.webp": [560, 87], "bowa-bar.webp": [187, 192], "city-tortas.webp": [128, 192], "coisa-boa.webp": [192, 192], "diogo-lima-barbearia.webp": [188, 192], "escola-vivien-fortes.webp": [266, 192], "sorriso.webp": [200, 192]};
 const CLIENTS = [
+  {name:'Red Bull', logo:''}, {name:'Festival Submundo 808', logo:''},
   {name:'City Tortas', logo:'city-tortas.webp'}, {name:'Alma Campinas', logo:'alma-campinas.webp'}, {name:'Alma Grey Bowl', logo:'alma-grey-bowl.webp'},
   {name:'Coisa Boa', logo:'coisa-boa.webp'}, {name:'Sorriso Churrascaria', logo:'sorriso.webp'}, {name:'Abigail Coffee', logo:'abigail-coffee.webp'},
   {name:'Bowa Bar', logo:'bowa-bar.webp'}, {name:'Escola Vivien Fortes', logo:'escola-vivien-fortes.webp'}, {name:'Baile Run', logo:'baile-run.webp'},
@@ -718,8 +722,8 @@ const card = (p,i) => `<button class="work rv" type="button" data-id="${p.id}" a
   <div class="work-meta mono"><span>${p.seg}</span></div>
   <h3>${p.name}</h3><p>${p.comp}</p></button>`;
 $('#works').innerHTML = PROJECTS.slice(0,FEATURED).map(card).join('');
-const mq = CLIENTS.map(c=>c.logo?`<span class="has-logo"><img class="client-logo" src="assets/logos/${c.logo}" width="${LD[c.logo][0]}" height="${LD[c.logo][1]}" alt="${c.name}" loading="lazy" decoding="async"></span>`:`<span>${c.name}</span>`).join('');
-$('#marquee').innerHTML = mq + mq.replace(/<span>/g,'<span aria-hidden="true">');
+const mq = CLIENTS.map(c=>c.logo?`<span class="has-logo"><span class="cl"><img class="client-logo" src="assets/logos/${c.logo}" width="${LD[c.logo][0]}" height="${LD[c.logo][1]}" alt="" loading="lazy" decoding="async"><b class="cl-n mono">${c.name}</b></span></span>`:`<span>${c.name}</span>`).join('');
+$('#marquee').innerHTML = mq + mq.replace(/<span>/g,'<span aria-hidden="true">').replace(/<span class="has-logo">/g,'<span class="has-logo" aria-hidden="true">');
 $('#devList').innerHTML = DEV.map((d,i)=>`<li class="rv"><span class="n mono">${String(i+1).padStart(2,'0')}</span><strong>${d}</strong></li>`).join('');
 $('#steps').innerHTML = STEPS.map((s,i)=>`<div class="step rv"><span class="mono">Etapa ${String(i+1).padStart(2,'0')}</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
 $('#faqList').innerHTML = FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
